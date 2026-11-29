@@ -1,0 +1,15 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Ado Portfolio - Auto Run",
+            "url": "http://localhost:5500/amplify/index.html",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "Start Ado Local Server"
+        }
+    ]
+}
+

@@ -1,0 +1,37 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Ado Local Server",
+            "type": "shell",
+            "command": "py",
+            "args": [
+                "-m",
+                "http.server",
+                "5500",
+                "--bind",
+                "localhost"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^(.*)$",
+                    "message": 1
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*",
+                    "endsPattern": "Serving HTTP on .* port 5500"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        }
+    ]
+}
