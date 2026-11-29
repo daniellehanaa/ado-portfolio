@@ -689,10 +689,24 @@ p { margin: 0 0 1rem; }
 .video-play svg { width: 30px; height: 30px; margin-left: 4px; }
 .video-play:hover { transform: scale(1.06); background: var(--coral-2); }
 .video-caption {
-  position: absolute; left: 20px; bottom: 18px; right: 20px; z-index: 3;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 20px !important;
 }
-.video-caption .vc-title { font-family: var(--ff-display); font-size: clamp(1.4rem, 4vw, 2.4rem); text-transform: uppercase; }
+.video-caption .vc-title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
 .video-caption .vc-sub { font-family: var(--ff-mono); font-size: .74rem; color: var(--amber); letter-spacing: .1em; }
 .video-runtime { font-family: var(--ff-mono); font-size: .78rem; color: var(--paper); background: rgba(20,16,29,.6); padding: .3rem .6rem; border-radius: 6px; border: 1px solid var(--line-2); }
 
@@ -944,5 +958,68 @@ p { margin: 0 0 1rem; }
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
+  }
+}
+
+/* FIX: Video caption spacing and visibility */
+#video .video-feature {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+}
+
+#video .video-stage {
+  position: relative;
+  z-index: 1;
+}
+
+#video .video-caption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px !important;
+  padding-top: 8px;
+  clear: both;
+}
+
+#video .vc-title {
+  display: block;
+  position: relative;
+  z-index: 2;
+  line-height: 1.5;
+  overflow: visible;
+}
+/* FIX VIDEO CAPTION ON MOBILE */
+@media screen and (max-width: 768px) {
+  #video .video-feature {
+    margin-bottom: 20px;
+  }
+
+  #video .video-caption {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 20px !important;
+    padding: 0 !important;
+    width: 100%;
+  }
+
+  #video .video-caption .vc-title {
+    position: relative;
+    display: block;
+    font-size: clamp(1.3rem, 6vw, 2rem);
+    line-height: 1.4;
+    overflow: visible;
+  }
+
+  #video .video-caption .vc-sub {
+    display: block;
   }
 }
