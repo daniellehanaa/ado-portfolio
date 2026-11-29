@@ -1023,3 +1023,23 @@ p { margin: 0 0 1rem; }
     display: block;
   }
 }
+/* FIX JAPANESE VIVARIUM TEXT ON MOBILE */
+@media screen and (max-width: 768px) {
+  #video .video-caption > div {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  #video .video-caption .vc-title {
+    display: block;
+    width: 100%;
+    font-size: clamp(1.3rem, 6vw, 2rem);
+    line-height: 1.8;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    overflow: visible;
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
