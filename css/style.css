@@ -938,3 +938,11 @@ p { margin: 0 0 1rem; }
 .video-play {
   pointer-events: none;
 }
+/* FIX: Mobile content visibility */
+@media screen and (max-width: 768px) {
+  .reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
